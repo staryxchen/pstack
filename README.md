@@ -111,6 +111,10 @@ claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:p
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
+in antigravity:
+
+see the [antigravity install and harness guide](./docs/harness/antigravity.md) to install pstack as a global plugin under `~/.gemini/config/plugins/pstack/`, adapt the manifest and subagent tool grants (`poteto-agent`, `comment-sicko`, `slop-sicko`), map model tiers (`pro`, `flash`, `flash_lite`, `inherit`), and verify loading via the language server.
+
 ## get started
 
 two steps:
