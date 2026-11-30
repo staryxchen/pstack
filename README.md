@@ -1,6 +1,6 @@
 # pstack (slim, harness-neutral)
 
-A folder of plain [Agent Skills](https://agentskills.io) for rigorous agent work: less code, higher quality, verified results. Based on [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan (poteto), MIT.
+A folder of plain [Agent Skills](https://agentskills.io) for rigorous agent work: less code, higher quality, verified results. Based on [`cursor/plugins/pstack`](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan ([poteto](https://x.com/poteto)), MIT.
 
 This fork keeps only the skills. It drops the plugin packaging, docs, automations, and test corpora. No skill names one harness's tools. Each skill names an action, such as "spawn a subagent" or "ask the user", and [`skills/poteto-mode/references/harness.md`](./skills/poteto-mode/references/harness.md) maps it to Cursor, Claude Code, Codex, OpenCode, Pi, Antigravity, or a fallback.
 
