@@ -66,12 +66,15 @@ If the repo already keeps skills in one of these folders, use that one. Never ed
 
 **Always-on rules.** `CLAUDE.md` (Claude Code), `.cursor/rules/*.mdc` (Cursor), `GEMINI.md` (Antigravity), and `AGENTS.md` everywhere else.
 
-**Transcripts.** Each file is JSONL unless noted. Read only the active workspace's sessions. Never glob across every project's directory, because that reads private chats from unrelated projects. Order candidates by real modification time (`ls -t`), never by file name.
+**Transcripts.** Each file is JSONL unless noted. Read only the active workspace's sessions. Never glob across every project's directory, because that reads private chats from unrelated projects.
+
+- **Recent sessions** (`recall`, `automate-me`, `session-pickup`). Order candidates by real modification time (`ls -t`), never by file name.
+- **This session** (`reflect`, `show-me-your-work`). Never pick it by modification time, because another chat in the same workspace can write a newer file. Use the path or session ID your harness gives you, such as the directory a system prompt names. Otherwise take a verbatim phrase that only this chat holds, such as a line from the user's latest message, and search the candidate files for it. Use the file only when exactly one matches. With no match or several, say the transcript could not be identified and work from the current chat.
 
 | Harness | Location |
 | --- | --- |
 | Cursor | `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl`, or the `agent-transcripts/` directory the system prompt names. `<slug>` is the workspace path with the leading slash dropped and each "/" turned into "-" (`/Users/you/proj` becomes `Users-you-proj`). |
-| Claude Code | `~/.claude/projects/<slug>/<session-id>.jsonl`. `<slug>` is the workspace path with every character that isn't a letter or digit turned into "-" (`/Users/you/proj` becomes `-Users-you-proj`). The newest file is the current session. `<session-id>/subagents/` holds subagent transcripts. |
+| Claude Code | `~/.claude/projects/<slug>/<session-id>.jsonl`. `<slug>` is the workspace path with every character that isn't a letter or digit turned into "-" (`/Users/you/proj` becomes `-Users-you-proj`). `<session-id>/subagents/` holds subagent transcripts. |
 | Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl`, not grouped by workspace. Keep only files whose first line has `payload.cwd` equal to the workspace path. |
 | OpenCode | `~/.local/share/opencode/storage/`. Sessions are JSON files under `session/<project-id>/`, with their messages under `message/` and `part/`. |
 | Pi | `~/.pi/agent/sessions/--<slug>--/<timestamp>_<id>.jsonl`. `<slug>` is the workspace path with the leading slash dropped and each "/" turned into "-". |
